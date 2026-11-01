@@ -1,1091 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kishan Kumar Ganguly - Ph.D. Student at NC State University researching ML for Software Engineering, Fuzzing, and Optimization.">
-    <meta name="keywords" content="Kishan Kumar Ganguly, ML4SE, Software Engineering, Fuzzing, Optimization, NC State, Research Internship">
-    <meta name="author" content="Kishan Kumar Ganguly">
-    <title>Kishan Kumar Ganguly | Ph.D. Student, NC State</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --text: #1f2937;
-            --text-light: #6b7280;
-            --accent: #2563eb;
-            --accent-hover: #1d4ed8;
-            --border: #e5e7eb;
-            --bg: #ffffff;
-            --highlight: #eff6ff;
-            --focus-ring: #3b82f6;
-        }
-
-        /* Reduced motion for users who prefer it */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-        }
-
-        html {
-            scroll-behavior: smooth;
-            font-size: 16px;
-        }
-
-        body {
-            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
-            line-height: 1.65;
-            color: var(--text);
-            background: var(--bg);
-        }
-
-        /* High contrast mode support */
-        @media (prefers-contrast: high) {
-            :root {
-                --text: #000000;
-                --text-light: #333333;
-                --accent: #0000ee;
-                --border: #000000;
-            }
-        }
-
-        /* Skip to main content - enhanced */
-        .skip-link {
-            position: absolute;
-            top: -100px;
-            left: 20px;
-            background: var(--accent);
-            color: white;
-            padding: 12px 24px;
-            text-decoration: none;
-            border-radius: 4px;
-            z-index: 2000;
-            font-weight: 600;
-            font-size: 14px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .skip-link:focus {
-            top: 20px;
-            outline: 3px solid var(--focus-ring);
-            outline-offset: 3px;
-        }
-
-        /* Focus visible - modern approach */
-        *:focus-visible {
-            outline: 3px solid var(--focus-ring);
-            outline-offset: 2px;
-            border-radius: 2px;
-        }
-
-        .container {
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 80px 60px 100px;
-        }
-
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border);
-            z-index: 100;
-        }
-
-        .nav-content {
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 18px 60px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-name {
-            font-weight: 600;
-            color: var(--text);
-            text-decoration: none;
-            font-size: 15px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 28px;
-        }
-
-        .nav-links a {
-            color: var(--text-light);
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 0.2s;
-            font-weight: 500;
-            padding: 4px 8px;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        header {
-            margin-top: 50px;
-            margin-bottom: 50px;
-        }
-
-        .header-content {
-            display: grid;
-            grid-template-columns: 130px 1fr;
-            gap: 36px;
-            align-items: start;
-        }
-
-        .profile-photo {
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--border);
-        }
-
-        h1 {
-            font-family: 'Merriweather', Georgia, serif;
-            font-size: 36px;
-            font-weight: 700;
-            margin-bottom: 14px;
-            line-height: 1.2;
-        }
-
-        .subtitle {
-            font-size: 17px;
-            color: var(--text-light);
-            margin-bottom: 20px;
-            line-height: 1.5;
-        }
-
-        .contact-links {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
-
-        .contact-links a {
-            color: var(--accent);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            padding: 4px;
-        }
-
-        .contact-links a:hover {
-            text-decoration: underline;
-        }
-
-        section {
-            margin-bottom: 70px;
-        }
-
-        h2 {
-            font-family: 'Merriweather', Georgia, serif;
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 22px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        h3 {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 8px;
-            line-height: 1.4;
-        }
-
-        h4 {
-            font-size: 15px;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        p {
-            margin-bottom: 15px;
-            color: var(--text);
-            font-size: 15px;
-        }
-
-        a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .internship-notice {
-            background: #fef3c7;
-            border-left: 4px solid #f59e0b;
-            padding: 18px 20px;
-            border-radius: 6px;
-            margin-top: 24px;
-            margin-bottom: 28px;
-        }
-
-        .internship-notice p {
-            margin: 0;
-            color: #92400e;
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        .theme-intro {
-            background: var(--highlight);
-            padding: 24px;
-            border-radius: 8px;
-            margin-bottom: 36px;
-            border-left: 4px solid var(--accent);
-        }
-
-        .theme-intro p {
-            font-size: 16px;
-            line-height: 1.6;
-            margin: 0;
-            color: var(--text);
-        }
-
-        .research-question {
-            background: var(--highlight);
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 28px;
-            border-left: 4px solid var(--accent);
-        }
-
-        .research-question h3 {
-            font-size: 17px;
-            margin-bottom: 10px;
-            color: var(--accent);
-            font-weight: 600;
-        }
-
-        .research-question p {
-            margin: 0;
-            font-size: 15px;
-        }
-
-        .project {
-            margin-bottom: 42px;
-            padding-bottom: 42px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .project:last-child {
-            border-bottom: none;
-        }
-
-        .project-header {
-            margin-bottom: 10px;
-        }
-
-        .project-meta {
-            color: var(--text-light);
-            font-size: 13px;
-            margin-bottom: 14px;
-        }
-
-        .project-links {
-            margin-top: 14px;
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .project-link {
-            color: var(--accent);
-            font-size: 14px;
-            font-weight: 600;
-            padding: 4px;
-        }
-
-        .related-papers {
-            margin-top: 18px;
-            padding: 16px;
-            background: #f9fafb;
-            border-radius: 6px;
-        }
-
-        .related-papers h4 {
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 10px;
-            color: var(--text);
-        }
-
-        .related-papers ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .related-papers li {
-            margin-bottom: 8px;
-            padding-left: 18px;
-            position: relative;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        .related-papers li::before {
-            content: '📄';
-            position: absolute;
-            left: 0;
-            font-size: 12px;
-        }
-
-        .preprint-tag {
-            display: inline-block;
-            background: #dbeafe;
-            color: #1e40af;
-            padding: 2px 7px;
-            border-radius: 3px;
-            font-size: 11px;
-            font-weight: 700;
-            margin-left: 6px;
-            text-transform: uppercase;
-        }
-
-        .show-more {
-            display: inline-block;
-            padding: 11px 22px;
-            background: var(--accent);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 14px;
-            transition: all 0.2s;
-            font-family: inherit;
-        }
-
-        .show-more:hover {
-            background: var(--accent-hover);
-            transform: translateY(-1px);
-        }
-
-        .hidden-content {
-            display: none;
-            margin-top: 28px;
-        }
-
-        .hidden-content.show {
-            display: block;
-        }
-
-        .publications-category {
-            margin-bottom: 42px;
-        }
-
-        .publications-category h3 {
-            font-size: 19px;
-            margin-bottom: 18px;
-            color: var(--accent);
-        }
-
-        .publication {
-            margin-bottom: 22px;
-            padding: 18px;
-            background: var(--highlight);
-            border-radius: 6px;
-        }
-
-        .pub-title {
-            font-weight: 600;
-            margin-bottom: 8px;
-            line-height: 1.4;
-            font-size: 15px;
-        }
-
-        .pub-authors {
-            color: var(--text-light);
-            font-size: 14px;
-            margin-bottom: 6px;
-        }
-
-        .pub-venue {
-            color: var(--text-light);
-            font-style: italic;
-            font-size: 13px;
-            margin-bottom: 10px;
-        }
-
-        .pub-links {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .pub-link {
-            font-size: 13px;
-            color: var(--accent);
-            font-weight: 600;
-            padding: 4px;
-        }
-
-        /* Scrollable timeline with better accessibility */
-        .timeline {
-            margin-top: 28px;
-            max-height: 550px;
-            overflow-y: auto;
-            padding-right: 10px;
-        }
-
-        /* Custom scrollbar for better UX */
-        .timeline::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        .timeline::-webkit-scrollbar-track {
-            background: #f3f4f6;
-            border-radius: 4px;
-        }
-
-        .timeline::-webkit-scrollbar-thumb {
-            background: #d1d5db;
-            border-radius: 4px;
-        }
-
-        .timeline::-webkit-scrollbar-thumb:hover {
-            background: #9ca3af;
-        }
-
-        .timeline-item {
-            margin-bottom: 28px;
-            padding-left: 22px;
-            border-left: 2px solid var(--border);
-            position: relative;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -6px;
-            top: 6px;
-            width: 10px;
-            height: 10px;
-            background: var(--accent);
-            border-radius: 50%;
-        }
-
-        .timeline-date {
-            color: var(--accent);
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 6px;
-        }
-
-        .timeline-content p {
-            margin: 0;
-            font-size: 14px;
-            color: var(--text-light);
-        }
-
-        .awards-grid {
-            display: grid;
-            gap: 18px;
-            margin-top: 22px;
-        }
-
-        .award-item {
-            padding: 18px;
-            background: var(--highlight);
-            border-radius: 6px;
-            border-left: 4px solid #f59e0b;
-        }
-
-        .award-title {
-            font-weight: 600;
-            font-size: 16px;
-            margin-bottom: 6px;
-        }
-
-        .award-org {
-            color: var(--text-light);
-            font-size: 14px;
-            margin-bottom: 4px;
-        }
-
-        .award-year {
-            color: var(--accent);
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        footer {
-            margin-top: 70px;
-            padding-top: 28px;
-            border-top: 1px solid var(--border);
-            color: var(--text-light);
-            font-size: 13px;
-        }
-
-        /* Print styles for better printing */
-        @media print {
-            nav { display: none; }
-            .skip-link { display: none; }
-            .show-more { display: none; }
-            .hidden-content { display: block !important; }
-            body { font-size: 12pt; line-height: 1.5; }
-            a { color: #000; text-decoration: underline; }
-        }
-
-        @media (max-width: 900px) {
-            .container {
-                padding: 60px 40px 80px;
-            }
-
-            .nav-content {
-                padding: 16px 40px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 50px 24px 70px;
-            }
-
-            .nav-content {
-                padding: 14px 24px;
-                flex-direction: column;
-                gap: 12px;
-                align-items: flex-start;
-            }
-
-            .header-content {
-                grid-template-columns: 1fr;
-                gap: 20px;
-                text-align: center;
-            }
-
-            .profile-photo {
-                margin: 0 auto;
-            }
-
-            h1 {
-                font-size: 28px;
-            }
-
-            h2 {
-                font-size: 21px;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kishan Kumar Ganguly</title>
+<meta name="description" content="Kishan Kumar Ganguly, PhD student in Computer Science at North Carolina State University. AI for software engineering.">
+<meta name="author" content="Kishan Kumar Ganguly">
+<link rel="canonical" href="https://kkganguly.github.io/">
+<meta property="og:title" content="Kishan Kumar Ganguly">
+<meta property="og:description" content="PhD student at NC State working on AI for software engineering.">
+<meta property="og:image" content="https://kkganguly.github.io/profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Roboto+Slab:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--theme:#2b6cb0;--text:#212529;--muted:#6c757d;--rule:#e5e5e5;--bg:#fff;--chip:#f3f6fa}
+@media (prefers-color-scheme:dark){:root{--theme:#7fb2ea;--text:#e6e6e6;--muted:#a0a7ae;--rule:#333;--bg:#1c1c1d;--chip:#26292d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:300 16.5px/1.6 Roboto,"Helvetica Neue",Arial,sans-serif}
+b,strong{font-weight:500}
+a{color:var(--theme);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--theme);outline-offset:2px}
+.container{max-width:930px;margin:0 auto;padding:0 20px}
+
+header{border-bottom:1px solid var(--rule)}
+header .container{display:flex;align-items:center;justify-content:space-between;height:58px}
+header .home{font-weight:400;color:var(--text)}
+header .home span{font-weight:300}
+header nav a{color:var(--text);margin-left:22px;font-weight:400;font-size:15.5px}
+header nav a:hover,header nav a.active{color:var(--theme);text-decoration:none}
+
+.post-header{padding:44px 0 6px}
+h1.name{font:300 42px/1.15 Roboto,sans-serif;margin:0}
+h1.name b{font-weight:700}
+.desc{color:var(--muted);margin:6px 0 0;font-size:16px}
+
+.profile{float:right;width:30%;max-width:240px;margin:6px 0 16px 28px;text-align:center}
+.profile img{width:100%;border-radius:4px;display:block}
+.profile .addr{font-size:14px;color:var(--muted);line-height:1.45;margin-top:10px}
+.about p{margin:0 0 14px}
+.clearfix::after{content:"";display:table;clear:both}
+
+.social{text-align:center;margin:26px 0 8px;font-size:15px}
+.social a{display:inline-flex;align-items:center;gap:6px;margin:0 12px;color:var(--text)}
+.social a:hover{color:var(--theme);text-decoration:none}
+.social svg{width:22px;height:22px;fill:currentColor}
+.contact-note{text-align:center;color:var(--muted);font-size:14.5px;margin:0}
+
+h2{font:400 26px/1.3 Roboto,sans-serif;margin:46px 0 14px;color:var(--text)}
+h2 a{color:inherit}
+
+table.news{width:100%;border-collapse:collapse}
+table.news th{width:110px;text-align:left;font-weight:500;vertical-align:top;padding:5px 12px 5px 0;white-space:nowrap}
+table.news td{padding:5px 0}
+
+ol.bib{list-style:none;margin:0;padding:0}
+ol.bib li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+ol.bib li:last-child{border-bottom:0}
+.abbr{display:inline-block;align-self:start;min-width:88px;text-align:center;font-size:13px;font-weight:500;color:#fff;background:var(--theme);border-radius:3px;padding:3px 6px}
+.abbr.j{background:#00796b}
+.abbr.w{background:#6d6d6d}
+.abbr.p{background:#9b6b00}
+.title{font-weight:500}
+.author{font-size:15.5px}
+.author em{font-style:normal;border-bottom:1px solid var(--text);font-weight:400}
+.periodical{font-size:15.5px;font-style:italic;color:var(--muted)}
+.links{margin-top:6px}
+.links a{display:inline-block;font-size:12.5px;font-weight:400;text-transform:none;border:1px solid var(--text);color:var(--text);border-radius:3px;padding:0 9px;margin:2px 6px 0 0;line-height:21px}
+.links a:hover{border-color:var(--theme);color:var(--theme);text-decoration:none}
+
+.projects p{margin:0 0 6px}
+.projects .item{margin:0 0 22px}
+.projects h3{font-size:18px;font-weight:500;margin:0 0 4px}
+.projects .meta{color:var(--muted);font-size:15px;margin:0 0 6px}
+
+dl.cv{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 16px;margin:0}
+dl.cv dt{font-weight:500}
+dl.cv dd{margin:0 0 10px}
+dl.cv dd span{color:var(--muted)}
+
+footer{border-top:1px solid var(--rule);margin-top:56px;padding:16px 0 28px;color:var(--muted);font-size:14px;text-align:center}
+
+@media (max-width:640px){
+  h1.name{font-size:34px}
+  .profile{float:none;width:60%;max-width:220px;margin:18px auto 20px}
+  header .home{display:none}
+  header .container{justify-content:flex-end}
+  header nav a{margin-left:16px;font-size:15px}
+  ol.bib li{grid-template-columns:1fr;gap:6px}
+  dl.cv{grid-template-columns:1fr}
+  table.news th{width:84px}
+}
+</style>
 </head>
 <body>
-    <a href="#main" class="skip-link">Skip to main content</a>
-
-    <nav role="navigation" aria-label="Main navigation">
-        <div class="nav-content">
-            <a href="#top" class="nav-name" aria-label="Back to top">Kishan Kumar Ganguly</a>
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#news">News</a>
-                <a href="#research">Research</a>
-                <a href="#publications">Publications</a>
-                <a href="#contact">Contact</a>
-            </div>
-        </div>
+<header>
+  <div class="container">
+    <a class="home" href="#"><b>Kishan</b> <span>Kumar Ganguly</span></a>
+    <nav aria-label="Main">
+      <a class="active" href="#">about</a>
+      <a href="#research">research</a>
+      <a href="#publications">publications</a>
+      <a href="resume.pdf">cv</a>
     </nav>
-
-    <div class="container">
-        <header id="about">
-            <div class="header-content">
-                <img src="profile.jpg" alt="Portrait photo of Kishan Kumar Ganguly wearing glasses and a blue shirt" class="profile-photo">
-                <div>
-                    <h1>Kishan Kumar Ganguly</h1>
-                    <p class="subtitle">Ph.D. Student, Computer Science<br>North Carolina State University</p>
-                    <div class="contact-links">
-                        <a href="mailto:kgangul@ncsu.edu" aria-label="Send email to Kishan Kumar Ganguly">Email</a>
-                        <a href="https://scholar.google.com/citations?user=kazBuh8AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="View Google Scholar profile (opens in new tab)">Google Scholar</a>
-                        <a href="https://github.com/KKGanguly" target="_blank" rel="noopener noreferrer" aria-label="View GitHub profile (opens in new tab)">GitHub</a>
-                        <a href="https://www.linkedin.com/in/kkganguly" target="_blank" rel="noopener noreferrer" aria-label="View LinkedIn profile (opens in new tab)">LinkedIn</a>
-                        <a href="resume.pdf" aria-label="Download CV as PDF">CV</a>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <main id="main">
-            <section>
-                <p>I'm a second-year Ph.D. student in Computer Science at NC State, advised by <a href="https://timm.fyi" target="_blank" rel="noopener noreferrer">Dr. Tim Menzies</a>. My research focuses on making machine learning and optimization methods more practical and efficient for software engineering.</p>
-
-                <p>I work on problems at the intersection of AI/ML and empirical software engineering—always asking how we can do better with less. My current projects include data-centric fuzzing for JavaScript engines and efficient multi-objective optimization for software configuration.</p>
-
-                <p>Before joining NC State in August 2024, I worked at the University of Dhaka, Bangladesh (2018-2024), where I taught software engineering courses and mentored graduate students in research on program repair, static analysis, and reinforcement learning. I hold M.S. and B.S. degrees in Software Engineering from the University of Dhaka.</p>
-
-                
-            </section>
-    
-            <section id="news">
-                <h2>Recent News</h2>
-                
-                <div class="timeline" role="feed" aria-label="Recent news and updates" tabindex="0">
-                    <article class="timeline-item">
-                        <div class="timeline-date">Apr 2024</div>
-                        <div class="timeline-content">
-                            <h4>Zoom, Don't Wander: Why Regional Search Outperforms Pareto Reasoning and Global Optimization in Budget-Constrained SBSE - Accepted to SSBSE 2026 (Co-located with FSE)</h4>
-                            <p>We show that MOEAs and global search do not perform better than simple regional search methods in budget constrained SBSE • <a href="https://arxiv.org/pdf/2605.09658" target="_blank" rel="noopener noreferrer">Paper</a></p>
-                        </div>
-                    </article>   
-                    <article class="timeline-item">
-                            <div class="timeline-date">Apr 2024</div>
-                            <div class="timeline-content">
-                                <h4>How Low Can You Go? The Data-Light SE Challenge - Accepted to FSE 2026</h4>
-                                <p>Sample-efficient optimization for Software Engineering validated over MOOT SE optimization benchmark • <a href="https://arxiv.org/abs/2512.13524" target="_blank" rel="noopener noreferrer">Paper</a></p>
-                            </div>
-                    </article>
-                    <article class="timeline-item">
-                        <div class="timeline-date">Jan 2025</div>
-                        <div class="timeline-content">
-                            <h4>MOOT Accepted to MSR 2026</h4>
-                            <p>Our benchmark of 120+ optimization tasks accepted to MSR 2026 Data Showcase Track • <a href="https://arxiv.org/abs/2511.16882" target="_blank" rel="noopener noreferrer">Paper</a></p>
-                        </div>
-                    </article>
-
-                    <article class="timeline-item">
-                        <div class="timeline-date">Dec 2024</div>
-                        <div class="timeline-content">
-                            <h4>New Preprint: Data-Centric Fuzzing</h4>
-                            <p>Machine learning-guided fuzzing for JavaScript engines • <a href="https://arxiv.org/abs/2512.18102" target="_blank" rel="noopener noreferrer">Paper</a></p>
-                        </div>
-                    </article>
-
-                    <article class="timeline-item">
-                        <div class="timeline-date">Dec 2024</div>
-                        <div class="timeline-content">
-                            <h4>New Preprint: Data-Light SE Challenge</h4>
-                            <p>Achieving high performance with minimal training data • <a href="https://arxiv.org/abs/2512.13524" target="_blank" rel="noopener noreferrer">Paper</a></p>
-                        </div>
-                    </article>
-
-                    <article class="timeline-item">
-                        <div class="timeline-date">Dec 2024</div>
-                        <div class="timeline-content">
-                            <h4>New Preprint: BINGO Effect</h4>
-                            <p>Simple optimizers for SE optimization problems • <a href="https://arxiv.org/abs/2506.04509" target="_blank" rel="noopener noreferrer">Paper</a></p>
-                        </div>
-                    </article>
-
-                    <article class="timeline-item">
-                        <div class="timeline-date">Dec 2024</div>
-                        <div class="timeline-content">
-                            <h4>Passed Written Preliminary Exam</h4>
-                            <p>Successfully completed my written qualifying exam at NC State</p>
-                        </div>
-                    </article>
-
-                    <article class="timeline-item">
-                        <div class="timeline-date">Aug 2024</div>
-                        <div class="timeline-content">
-                            <h4>Started Ph.D. at NC State</h4>
-                            <p>Joined NC State University as a Ph.D. student in Computer Science</p>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <section id="research">
-                <h2>Research</h2>
-
-                <div class="theme-intro">
-                    <p><strong>Core theme:</strong> Software engineering tasks are often easier than we think. My research shows that with the right insights—learning from real crashes, understanding problem structure, or using simpler methods—we can achieve better results with less effort.</p>
-                </div>
-
-                <div class="research-question">
-                    <h3>Want to find bugs more effectively?</h3>
-                    <p>Coverage alone isn't enough. By learning from actual crash patterns, we can guide fuzzers to discover vulnerabilities faster.</p>
-                </div>
-
-                <article class="project">
-                    <div class="project-header">
-                        <h3>Data-Centric Fuzzing for JavaScript Engines</h3>
-                    </div>
-                    <p class="project-meta">with Tim Menzies | 2025</p>
-                    
-                    <p>We developed a machine learning-guided fuzzing framework that learns from crash patterns to discover vulnerabilities in JavaScript engines. Our approach combines feature extraction from real crashes with SHAP-based mutation strategies, achieving 85%+ precision with minimal false alarms.</p>
-
-                    <p>By integrating this model into the Fuzzilli fuzzer, we discovered a previously unknown V8 crash—demonstrating that data-centric approaches complement traditional coverage-based fuzzing.</p>
-
-                    <div class="related-papers">
-                        <h4>Related Publications:</h4>
-                        <ul>
-                            <li><a href="https://arxiv.org/abs/2512.18102" target="_blank" rel="noopener noreferrer">From Coverage to Causes: Data-Centric Fuzzing for JavaScript Engines</a> <span class="preprint-tag">Preprint</span> (Dec 2024, Under Review)</li>
-                        </ul>
-                    </div>
-
-                    <div class="project-links">
-                        <a href="https://arxiv.org/abs/2512.18102" class="project-link" target="_blank" rel="noopener noreferrer">Paper (PDF) →</a>
-                        <a href="https://github.com/kishanganguly/fuzzing-js" class="project-link" target="_blank" rel="noopener noreferrer">Code →</a>
-                    </div>
-                </article>
-
-                <div class="research-question">
-                    <h3>Want to optimize faster with simpler methods?</h3>
-                    <p>Most SE optimization problems collapse to tiny search spaces. Simple methods can match complex algorithms with 10x fewer evaluations.</p>
-                </div>
-
-                <article class="project">
-                    <div class="project-header">
-                        <h3>Efficient Multi-Objective Optimization for Software Engineering</h3>
-                    </div>
-                    <p class="project-meta">with Tim Menzies and collaborators | 2024-2025</p>
-                    
-                    <p>We discovered that multi-objective optimization problems in software engineering collapse to just 1-2% of their theoretical search space (the "BINGO effect"). This means simple optimizers can reach >90% of optimal performance with ≤50 evaluations, drastically reducing computational cost.</p>
-
-                    <p>We also created MOOT, a standardized benchmark of 120+ real-world optimization tasks to enable reproducible research and fair comparison of methods.</p>
-
-                    <div class="related-papers">
-                        <h4>Related Publications:</h4>
-                        <ul>
-                            <li><a href="https://arxiv.org/abs/2506.04509" target="_blank" rel="noopener noreferrer">BINGO! Simple Optimizers Win Big if Problems Collapse to a Few Buckets</a> <span class="preprint-tag">Preprint</span> (Dec 2024)</li>
-                            <li><a href="https://arxiv.org/abs/2512.13524" target="_blank" rel="noopener noreferrer">How Low Can You Go? The Data-Light SE Challenge</a> <span class="preprint-tag">Preprint</span> (Dec 2024)</li>
-                            <li><a href="https://arxiv.org/abs/2511.16882" target="_blank" rel="noopener noreferrer">MOOT: A Repository of Many Multi-Objective Optimization Tasks</a> (MSR 2026)</li>
-                        </ul>
-                    </div>
-
-                    <div class="project-links">
-                        <a href="https://arxiv.org/abs/2506.04509" class="project-link" target="_blank" rel="noopener noreferrer">BINGO Paper →</a>
-                        <a href="https://arxiv.org/abs/2511.16882" class="project-link" target="_blank" rel="noopener noreferrer">MOOT Paper →</a>
-                        <a href="https://github.com/timm/moot" class="project-link" target="_blank" rel="noopener noreferrer">Repository →</a>
-                    </div>
-                </article>
-
-                <div class="research-question">
-                    <h3>Want agents to adapt efficiently without central control?</h3>
-                    <p>In today's world of agentic AI and microservices, systems need to self-adapt without central control. Reinforcement learning enables efficient coordination with minimal overhead.</p>
-                </div>
-
-                <article class="project">
-                    <div class="project-header">
-                        <h3>Decentralized Self-Adaptation with Partial Knowledge</h3>
-                    </div>
-                    <p class="project-meta">M.S. Thesis, University of Dhaka | 2017-2018</p>
-                    
-                    <p>Developed a novel decentralized self-adaptation mechanism using Reinforcement Learning and Interaction-Driven Markov Games (IDMG). The key innovation: agents learn optimal decisions by coordinating with only a single peer, rather than requiring global knowledge.</p>
-
-                    <p>The approach restricts coordination only to states where global goals are violated, allowing independent action otherwise. This achieved 33% higher rewards than joint Q-learning while reducing coordination overhead by >50%—critical for modern agentic systems and microservices where scalability matters.</p>
-
-                    <div class="related-papers">
-                        <h4>Related Publications:</h4>
-                        <ul>
-                            <li><a href="http://tiny.cc/3k00101" target="_blank" rel="noopener noreferrer">M.S. Thesis: Decentralized Self-Adaptation in the Presence of Partial Knowledge</a> (2018)</li>
-                            <li>Decentralization of Control Loop for Self-Adaptive Software through Reinforcement Learning (APSECW 2017)</li>
-                        </ul>
-                    </div>
-
-                    <div class="project-links">
-                        <a href="http://tiny.cc/3k00101" class="project-link" target="_blank" rel="noopener noreferrer">Thesis (PDF) →</a>
-                    </div>
-                </article>
-
-                <button class="show-more" onclick="toggleResearch()" aria-expanded="false" aria-controls="more-research">Show More Research →</button>
-
-                <div id="more-research" class="hidden-content">
-                    <div class="research-question">
-                        <h3>Want better automated program repair?</h3>
-                        <p>Better patch ranking means fewer false positives. Combining syntactic and semantic signals improves repair quality.</p>
-                    </div>
-
-                    <article class="project">
-                        <div class="project-header">
-                            <h3>Similarity-Based Patch Prioritization for Automated Repair</h3>
-                        </div>
-                        <p class="project-meta">University of Dhaka | 2019-2020</p>
-                        
-                        <p>Analyzed how syntactic and semantic similarities affect patch prioritization in automated program repair. Showed that combining both measures significantly improves patch ranking quality across multiple benchmarks.</p>
-
-                        <div class="related-papers">
-                            <h4>Related Publications:</h4>
-                            <ul>
-                                <li>Impact Analysis of Syntactic and Semantic Similarities on Patch Prioritization (ICSME 2019)</li>
-                                <li>Impact of Combining Syntactic and Semantic Similarities (ENASE 2020)</li>
-                                <li>Impact of Similarity on Repairing Small Programs (ICSEW 2020)</li>
-                                <li>Combined Similarity Based Repair Approaches (ENASE 2020)</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <div class="research-question">
-                        <h3>Want to detect code quality issues early?</h3>
-                        <p>Automated tools help catch anti-patterns before they spread. Static analysis makes code reviews more effective.</p>
-                    </div>
-
-                    <article class="project">
-                        <div class="project-header">
-                            <h3>Automated Code Quality Analysis</h3>
-                        </div>
-                        <p class="project-meta">University of Dhaka | 2015-2019</p>
-                        
-                        <p>Developed tools for detecting code smells and bugs. GodExpo detects God structures in Golang; bug localization uses information retrieval and version history.</p>
-
-                        <div class="related-papers">
-                            <h4>Related Publications:</h4>
-                            <ul>
-                                <li>GodExpo: God Structure Detection for Golang (IWoR 2019)</li>
-                                <li>Improved Bug Localization Using IR and Version History (ICCIT 2015)</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <article class="project">
-                        <div class="project-header">
-                            <h3>Machine Learning for SE</h3>
-                        </div>
-                        <p class="project-meta">University of Dhaka | 2018-2022</p>
-                        
-                        <p>Work on defect prediction, traffic signal control using deep RL, and web page repair.</p>
-
-                        <div class="related-papers">
-                            <h4>Related Publications:</h4>
-                            <ul>
-                                <li>Evaluating ML Techniques for Defect Prediction (ICIEV 2018)</li>
-                                <li>Adaptive Traffic Signal Control with Deep RL (IET ITS 2020)</li>
-                                <li>Automated Web Page Repair (ENASE 2021)</li>
-                            </ul>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <section id="publications">
-                <h2>Publications</h2>
-                <p style="color: var(--text-light); margin-bottom: 28px; font-size: 14px;">See <a href="https://scholar.google.com/citations?user=YOUR_ID" target="_blank" rel="noopener noreferrer">Google Scholar</a> for the complete list.</p>
-
-                <div class="publications-category">
-                    <h3>Fuzzing & Testing</h3>
-
-                    <article class="publication">
-                        <div class="pub-title">From Coverage to Causes: Data-Centric Fuzzing for JavaScript Engines</div>
-                        <div class="pub-authors"><strong>Kishan Kumar Ganguly</strong>, Tim Menzies</div>
-                        <div class="pub-venue">arXiv preprint, Dec 2024 (Under Review)</div>
-                        <div class="pub-links">
-                            <a href="https://arxiv.org/abs/2512.18102" class="pub-link" target="_blank" rel="noopener noreferrer">PDF</a>
-                        </div>
-                    </article>
-                </div>
-
-                <div class="publications-category">
-                    <h3>Optimization & Search</h3>
-
-                    <article class="publication">
-                        <div class="pub-title">BINGO! Simple Optimizers Win Big if Problems Collapse to a Few Buckets</div>
-                        <div class="pub-authors"><strong>Kishan Kumar Ganguly</strong>, Tim Menzies</div>
-                        <div class="pub-venue">arXiv preprint, Dec 2024</div>
-                        <div class="pub-links">
-                            <a href="https://arxiv.org/abs/2506.04509" class="pub-link" target="_blank" rel="noopener noreferrer">PDF</a>
-                        </div>
-                    </article>
-
-                    <article class="publication">
-                        <div class="pub-title">How Low Can You Go? The Data-Light SE Challenge</div>
-                        <div class="pub-authors"><strong>Kishan Kumar Ganguly</strong>, Tim Menzies</div>
-                        <div class="pub-venue">arXiv preprint, Dec 2024</div>
-                        <div class="pub-links">
-                            <a href="https://arxiv.org/abs/2512.13524" class="pub-link" target="_blank" rel="noopener noreferrer">PDF</a>
-                        </div>
-                    </article>
-
-                    <article class="publication">
-                        <div class="pub-title">MOOT: A Repository of Many Multi-Objective Optimization Tasks</div>
-                        <div class="pub-authors">Tim Menzies, Tao Chen, Yulong Ye, <strong>Kishan Kumar Ganguly</strong>, et al.</div>
-                        <div class="pub-venue">MSR 2026 (Data Showcase Track)</div>
-                        <div class="pub-links">
-                            <a href="https://arxiv.org/abs/2511.16882" class="pub-link" target="_blank" rel="noopener noreferrer">PDF</a>
-                            <a href="https://github.com/timm/moot" class="pub-link" target="_blank" rel="noopener noreferrer">Data</a>
-                        </div>
-                    </article>
-                </div>
-
-                <div class="publications-category">
-                    <h3>Program Repair & Analysis</h3>
-
-                    <article class="publication">
-                        <div class="pub-title">Impact Analysis of Syntactic and Semantic Similarities on Patch Prioritization in Automated Program Repair</div>
-                        <div class="pub-authors">Moumita Asad, <strong>Kishan Kumar Ganguly</strong>, Kazi Sakib</div>
-                        <div class="pub-venue">IEEE ICSME, 2019</div>
-                    </article>
-
-                    <article class="publication">
-                        <div class="pub-title">GodExpo: An Automated God Structure Detection Tool for Golang</div>
-                        <div class="pub-authors">Rafed M Yasir, Moumita Asad, AH Galib, <strong>Kishan Kumar Ganguly</strong>, MS Siddik</div>
-                        <div class="pub-venue">IEEE/ACM IWoR, 2019</div>
-                    </article>
-
-                    <article class="publication">
-                        <div class="pub-title">An Improved Bug Localization Using Structured Information Retrieval and Version History</div>
-                        <div class="pub-authors">Sazzadur Rahman, <strong>Kishan Kumar Ganguly</strong>, Kazi Sakib</div>
-                        <div class="pub-venue">ICCIT, 2015</div>
-                    </article>
-                </div>
-
-                <button class="show-more" onclick="togglePublications()" aria-expanded="false" aria-controls="all-publications">Show All Publications →</button>
-
-                <div id="all-publications" class="hidden-content">
-                    <div class="publications-category">
-                        <h3>Machine Learning & AI</h3>
-
-                        <article class="publication">
-                            <div class="pub-title">Adaptive Traffic Signal Control Using Composite Reward Architecture Based Deep Reinforcement Learning</div>
-                            <div class="pub-authors">ARM Jamil, <strong>Kishan Kumar Ganguly</strong>, Nower Nower</div>
-                            <div class="pub-venue">IET Intelligent Transport Systems, 14(14), 2030-2041, 2020</div>
-                        </article>
-
-                        <article class="publication">
-                            <div class="pub-title">An Experimental Analysis of Reward Functions for Adaptive Traffic Signal Control System</div>
-                            <div class="pub-authors">ARM Jamil, <strong>Kishan Kumar Ganguly</strong>, Nower Nower</div>
-                            <div class="pub-venue">ICDSIS 2020, 513-523, 2022</div>
-                        </article>
-
-                        <article class="publication">
-                            <div class="pub-title">Evaluating the Effectiveness of Conventional Machine Learning Techniques for Defect Prediction</div>
-                            <div class="pub-authors"><strong>Kishan Kumar Ganguly</strong>, BMM Hossain</div>
-                            <div class="pub-venue">ICIEV & icIVPR, 2018</div>
-                        </article>
-
-                        <article class="publication">
-                            <div class="pub-title">Decentralization of Control Loop for Self-Adaptive Software through Reinforcement Learning</div>
-                            <div class="pub-authors"><strong>Kishan Kumar Ganguly</strong>, Kazi Sakib</div>
-                            <div class="pub-venue">APSECW, 2017</div>
-                        </article>
-                    </div>
-
-                    <div class="publications-category">
-                        <h3>Other Publications</h3>
-
-                        <article class="publication">
-                            <div class="pub-title">Automated Repair of Asymmetric Web Pages during Resolution of Mobile Friendly Problems</div>
-                            <div class="pub-authors">MA Azmain, <strong>Kishan Kumar Ganguly</strong></div>
-                            <div class="pub-venue">ENASE, 2021</div>
-                        </article>
-
-                        <article class="publication">
-                            <div class="pub-title">Impact of Combining Syntactic and Semantic Similarities on Patch Prioritization</div>
-                            <div class="pub-authors">Moumita Asad, <strong>Kishan Kumar Ganguly</strong>, Kazi Sakib</div>
-                            <div class="pub-venue">ENASE, 2020</div>
-                        </article>
-
-                        <article class="publication">
-                            <div class="pub-title">Impact of Similarity on Repairing Small Programs: A Case Study on QuixBugs Benchmark</div>
-                            <div class="pub-authors">Moumita Asad, <strong>Kishan Kumar Ganguly</strong>, Kazi Sakib</div>
-                            <div class="pub-venue">IEEE/ACM ICSEW, 2020</div>
-                        </article>
-
-                        <article class="publication">
-                            <div class="pub-title">Combined Similarity Based Automated Program Repair Approaches for Expression Level Bugs</div>
-                            <div class="pub-authors">Moumita Asad, <strong>Kishan Kumar Ganguly</strong>, Kazi Sakib</div>
-                            <div class="pub-venue">ENASE, 2020</div>
-                        </article>
-
-                        <article class="publication">
-                            <div class="pub-title">Impact on the Productivity of Remotely Working IT Professionals of Bangladesh during COVID-19</div>
-                            <div class="pub-authors"><strong>Kishan Kumar Ganguly</strong>, N Tahsin, MM Fuad, T Ahammed, M Asad, SF Huq, et al.</div>
-                            <div class="pub-venue">arXiv preprint, 2020</div>
-                            <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2008.11636" class="pub-link" target="_blank" rel="noopener noreferrer">PDF</a>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </section>
-
-            <section id="awards">
-                <h2>Honors & Awards</h2>
-                
-                <div class="awards-grid">
-                    <div class="award-item">
-                        <div class="award-title">IIT Gold Medal (M.S.)</div>
-                        <div class="award-org">Awarded by the President of Bangladesh for Academic Excellence</div>
-                        <div class="award-year">2019</div>
-                    </div>
-
-                    <div class="award-item">
-                        <div class="award-title">IIT Gold Medal (B.S.)</div>
-                        <div class="award-org">Awarded by the President of Bangladesh for Academic Excellence</div>
-                        <div class="award-year">2018</div>
-                    </div>
-
-                    <div class="award-item">
-                        <div class="award-title">UGC Research Grant</div>
-                        <div class="award-org">University Grant Commission, Bangladesh</div>
-                        <div class="award-year">2021</div>
-                    </div>
-
-                    <div class="award-item">
-                        <div class="award-title">ICT Division Fellowship</div>
-                        <div class="award-org">Ministry of Posts, Telecommunications and IT, Bangladesh</div>
-                        <div class="award-year">2017</div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="contact">
-                <h2>Contact</h2>
-                
-                <p><strong>Email:</strong> <a href="mailto:kgangul@ncsu.edu">kgangul@ncsu.edu</a></p>
-                
-                <p><strong>Institution:</strong> North Carolina State University, Raleigh, NC</p>
-
-                <p style="margin-top: 22px;">I'm happy to discuss research collaborations and answer questions about my work. Feel free to reach out via email.</p>
-            </section>
-        </main>
-
-        <footer role="contentinfo">
-            <p>Last updated: April 2026</p>
-        </footer>
+  </div>
+</header>
+
+<main class="container">
+  <div class="post-header">
+    <h1 class="name"><b>Kishan</b> Kumar Ganguly</h1>
+    <p class="desc">PhD Student, Department of Computer Science, North Carolina State University</p>
+  </div>
+
+  <article class="about clearfix">
+    <div class="profile">
+      <img src="profile.jpg" alt="Kishan Kumar Ganguly" width="240" height="240">
+      <div class="addr">Engineering Building II<br>890 Oval Drive<br>Raleigh, NC 27606</div>
     </div>
 
-    <script>
-        function toggleResearch() {
-            const content = document.getElementById('more-research');
-            const button = event.target;
-            
-            if (content.classList.contains('show')) {
-                content.classList.remove('show');
-                button.textContent = 'Show More Research →';
-                button.setAttribute('aria-expanded', 'false');
-            } else {
-                content.classList.add('show');
-                button.textContent = '← Show Less';
-                button.setAttribute('aria-expanded', 'true');
-            }
-        }
+    <p>I am a third-year PhD student in Computer Science at <a href="https://www.csc.ncsu.edu/">NC State University</a>, advised by <a href="https://timm.fyi">Prof. Tim Menzies</a>. I work on <b>AI for software engineering</b>.</p>
+    <p>Much of my research asks how little data an engineering decision really needs. I have shown that simple optimizers can tune software systems as well as state-of-the-art methods after a few dozen measurements (<a href="https://doi.org/10.1145/3808192">FSE 2026</a>), and built a fuzzer that learns from past crashes in Google's V8 JavaScript engine; it found a new crash that the V8 team rated P1/S1 (<a href="https://arxiv.org/abs/2512.18102">IST 2026</a>). These days I work on testing software built on large language models.</p>
+    <p>Before coming to NC State, I was a Lecturer and then an Assistant Professor at the Institute of Information Technology, University of Dhaka, where I also received my B.S. and M.S. in Software Engineering.</p>
+    <p><b>I am looking for research or engineering internships for summer 2027.</b> Please feel free to <a href="mailto:kgangul@ncsu.edu">reach out</a>.</p>
+  </article>
 
-        function togglePublications() {
-            const content = document.getElementById('all-publications');
-            const button = event.target;
-            
-            if (content.classList.contains('show')) {
-                content.classList.remove('show');
-                button.textContent = 'Show All Publications →';
-                button.setAttribute('aria-expanded', 'false');
-            } else {
-                content.classList.add('show');
-                button.textContent = '← Show Less';
-                button.setAttribute('aria-expanded', 'true');
-            }
-        }
-    </script>
+  <div class="social">
+    <a href="mailto:kgangul@ncsu.edu" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm1 2.4V17h16V7.4l-8 5.3-8-5.3zM5.6 7l6.4 4.2L18.4 7H5.6z"/></svg>Email</a>
+    <a href="https://scholar.google.com/citations?user=kazBuh8AAAAJ" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.3V16c0 1.7 2.7 3.5 6 3.5s6-1.8 6-3.5v-3.7l-6 3.3-6-3.3z"/></svg>Scholar</a>
+    <a href="https://github.com/KKGanguly" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 015 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg>GitHub</a>
+    <a href="https://www.linkedin.com/in/kkganguly/" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.5a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3V9zm6 0h2.9v1.7h.1c.4-.8 1.4-1.9 3-1.9 3.2 0 3.8 2.1 3.8 4.8V21h-3v-6.5c0-1.6 0-3.5-2.1-3.5s-2.5 1.7-2.5 3.4V21H9V9z"/></svg>LinkedIn</a>
+    <a href="resume.pdf" title="CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v13a1 1 0 01-1 1H6a1 1 0 01-1-1V3a1 1 0 011-1zm7 1.5V9h5.5L13 3.5zM8 13h8v1.5H8V13zm0 3.5h8V18H8v-1.5z"/></svg>CV</a>
+  </div>
+  <p class="contact-note">kgangul [at] ncsu [dot] edu</p>
+
+  <h2>news</h2>
+  <table class="news">
+    <tr><th>Jul 2026</th><td>Our paper <i>How Low Can You Go? The Data-Light SE Challenge</i> appears at <b>FSE 2026</b> in Montréal.</td></tr>
+    <tr><th>Jul 2026</th><td>New preprint: <a href="https://arxiv.org/abs/2607.11705">Which Optimizer, At What Budget? A Tournament of Optimizers for Search-Based SE</a>.</td></tr>
+    <tr><th>2026</th><td><i>From Coverage to Causes</i>, on ML-guided fuzzing for JavaScript engines, is published in <b>Information and Software Technology</b>.</td></tr>
+    <tr><th>2026</th><td><i>Zoom, Don't Wander</i> is accepted at <b>SSBSE 2026</b>, and MOOT at <b>MSR 2026</b>.</td></tr>
+    <tr><th>2026</th><td>Serving on the ICSE 2027 Shadow Program Committee.</td></tr>
+    <tr><th>Aug 2024</th><td>Started my PhD at NC State.</td></tr>
+  </table>
+
+  <h2 id="research"><a href="#research">research</a></h2>
+  <div class="projects">
+    <div class="item">
+      <h3>Testing LLM-based software</h3>
+      <p class="meta">Ongoing</p>
+      <p>Checking whether an LLM-based feature works usually means running each test input several times and asking a person to judge the output. I am studying how a model's internal representations can tell us which inputs to check and when we have tested enough, while still giving a trustworthy estimate of the failure rate. Paper in preparation.</p>
+    </div>
+    <div class="item">
+      <h3>ML-guided fuzzing</h3>
+      <p class="meta">IST 2026</p>
+      <p>Using GPT-4.1, I extracted warning signs from 190 past V8 security bugs and trained a model that points the fuzzer toward risky inputs (over 85% precision, under 1% false alarms). On one V8 build it hit a first crash in 5 hours where Fuzzilli took 94, and on the latest V8 it found a new crash rated P1/S1. <a href="https://github.com/KKGanguly/DataCentricFuzzJS">Code</a>.</p>
+    </div>
+    <div class="item">
+      <h3>Data-light optimization</h3>
+      <p class="meta">FSE 2026, SSBSE 2026, MSR 2026</p>
+      <p>Across 127 real-world tasks, simple optimizers reach over 90% of the best known result with a few dozen measurements and match SMAC, TPE and DEHB while running up to 10,000 times faster. A follow-up compares 20 optimizers over 14,000 CPU hours. <a href="https://github.com/KKGanguly/NEO">Code</a>.</p>
+    </div>
+  </div>
+
+  <h2 id="publications"><a href="#publications">selected publications</a></h2>
+  <ol class="bib">
+    <li><span class="abbr">FSE</span><div>
+      <div class="title">How Low Can You Go? The Data-Light SE Challenge</div>
+      <div class="author"><em>Kishan Kumar Ganguly</em>, and Tim Menzies</div>
+      <div class="periodical">In ACM International Conference on the Foundations of Software Engineering (FSE), 2026</div>
+      <div class="links"><a href="https://doi.org/10.1145/3808192">DOI</a><a href="https://arxiv.org/abs/2512.13524">arXiv</a><a href="https://github.com/KKGanguly/NEO">Code</a></div></div></li>
+    <li><span class="abbr j">IST</span><div>
+      <div class="title">From Coverage to Causes: Data-Centric Fuzzing for JavaScript Engines</div>
+      <div class="author"><em>Kishan Kumar Ganguly</em>, and Tim Menzies</div>
+      <div class="periodical">Information and Software Technology, 2026</div>
+      <div class="links"><a href="https://arxiv.org/abs/2512.18102">arXiv</a><a href="https://github.com/KKGanguly/DataCentricFuzzJS">Code</a></div></div></li>
+    <li><span class="abbr">SSBSE</span><div>
+      <div class="title">Zoom, Don't Wander: Why Regional Search Outperforms Pareto Reasoning and Global Optimization in Budget-Constrained SBSE</div>
+      <div class="author"><em>Kishan Kumar Ganguly</em>, and Tim Menzies</div>
+      <div class="periodical">In Symposium on Search-Based Software Engineering (SSBSE), 2026</div>
+      <div class="links"><a href="https://arxiv.org/abs/2605.09658">arXiv</a><a href="https://github.com/KKGanguly/ParetoMyth">Code</a></div></div></li>
+    <li><span class="abbr">MSR</span><div>
+      <div class="title">MOOT: A Repository of Many Multi-Objective Optimization Tasks</div>
+      <div class="author">Tim Menzies, Tao Chen, Yulong Ye, <em>Kishan Kumar Ganguly</em>, Amirali Rayegan, Srinath Srinivasan, and Andre Lustosa</div>
+      <div class="periodical">In International Conference on Mining Software Repositories (MSR), 2026</div>
+      <div class="links"><a href="https://arxiv.org/abs/2511.16882">arXiv</a><a href="https://github.com/timm/moot">Data</a></div></div></li>
+    <li><span class="abbr p">Preprint</span><div>
+      <div class="title">Which Optimizer, At What Budget? A Tournament of Optimizers for Search-Based SE</div>
+      <div class="author"><em>Kishan Kumar Ganguly</em>, and Tim Menzies</div>
+      <div class="periodical">arXiv, 2026 (under review)</div>
+      <div class="links"><a href="https://arxiv.org/abs/2607.11705">arXiv</a><a href="https://github.com/KKGanguly/OptimizerTournament">Code</a></div></div></li>
+    <li><span class="abbr w">VERIFAI</span><div>
+      <div class="title">From Verification to Herding: Exploiting Software's Sparsity of Influence</div>
+      <div class="author">Tim Menzies, and <em>Kishan Kumar Ganguly</em></div>
+      <div class="periodical">In International Workshop on the Interplay between AI and Software Verification (VERIFAI), 2026</div></div></li>
+    <li><span class="abbr">ICSME</span><div>
+      <div class="title">Impact Analysis of Syntactic and Semantic Similarities on Patch Prioritization in Automated Program Repair</div>
+      <div class="author">Moumita Asad, <em>Kishan Kumar Ganguly</em>, and Kazi Sakib</div>
+      <div class="periodical">In IEEE International Conference on Software Maintenance and Evolution (ICSME), 2019</div></div></li>
+    <li><span class="abbr j">IJDRR</span><div>
+      <div class="title">A Machine Learning-Based Prediction and Analysis of Flood Affected Households: A Case Study of Floods in Bangladesh</div>
+      <div class="author"><em>Kishan Kumar Ganguly</em>, Nadia Nahar, and B.M. Mainul Hossain</div>
+      <div class="periodical">International Journal of Disaster Risk Reduction, 2019</div></div></li>
+  </ol>
+  <p style="margin-top:14px">See <a href="https://scholar.google.com/citations?user=kazBuh8AAAAJ">Google Scholar</a> for the full list.</p>
+
+  <h2>experience</h2>
+  <dl class="cv">
+    <dt>2024 – present</dt><dd>Graduate Research and Teaching Assistant, NC State University<br><span>Teaching assistant for Data Structures and Algorithms, and Software Engineering and AI.</span></dd>
+    <dt>2022 – 2024</dt><dd>Assistant Professor, IIT, University of Dhaka<br><span>Principal investigator, University Grants Commission research grant.</span></dd>
+    <dt>2018 – 2022</dt><dd>Lecturer, IIT, University of Dhaka<br><span>Taught machine learning, software testing and software design.</span></dd>
+    <dt>2016</dt><dd>Software Engineer Intern, Together Initiatives Ltd., Dhaka</dd>
+  </dl>
+
+  <h2>service &amp; awards</h2>
+  <p>Shadow Program Committee, ICSE 2027. Reviewer for <i>Information and Software Technology</i>, <i>Empirical Software Engineering</i> and <i>Engineering Applications of Artificial Intelligence</i>. Gold medals for ranking first in my B.S. and M.S. classes at the University of Dhaka. ICT Division Fellowship, Government of Bangladesh (2017).</p>
+</main>
+
+<footer>
+  <div class="container">© 2026 Kishan Kumar Ganguly. Last updated: November 2026.</div>
+</footer>
 </body>
 </html>
